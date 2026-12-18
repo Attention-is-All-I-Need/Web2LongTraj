@@ -3,26 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coming soon</title>
-<meta name="description" content="The project page will be available after the paper is released.">
-<meta name="robots" content="noindex, nofollow">
+<title>Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training</title>
+<meta name="description" content="We mined 1.15 million short agent trajectories from natural web corpora and expanded them into 10.6B tokens of long-horizon training data for Olmo 3.">
 <meta name="theme-color" content="#1E4A8F">
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{min-height:100vh;display:grid;place-items:center;padding:32px;background:#fff;color:#172033;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{width:min(100%,840px);text-align:center}
-.title{border-top:1px solid #3568A8;border-bottom:1px solid #3568A8;padding:38px 12px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(46px,9vw,82px);line-height:1.15;letter-spacing:-2px;font-weight:600;margin:0}
-p{margin:25px 0 0;color:#75839a;font-size:15px;line-height:1.75}
-@media(max-width:480px){body{padding:25px}.title{padding:30px 10px}h1{letter-spacing:-1px}p{font-size:13px}}
-</style>
+<link rel="canonical" href="https://attention-is-all-i-need.github.io/Web2LongTraj/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training">
+<meta property="og:description" content="We mined 1.15 million short agent trajectories from natural web corpora and expanded them into 10.6B tokens of long-horizon training data for Olmo 3.">
+<meta property="og:url" content="https://attention-is-all-i-need.github.io/Web2LongTraj/">
+<meta property="og:image" content="https://attention-is-all-i-need.github.io/Web2LongTraj/assets/pipeline.png">
+<meta name="citation_title" content="Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training">
+<meta name="citation_author" content="Weize Liu">
+<meta name="citation_author" content="Yunhao Wang">
+<meta name="citation_author" content="Zongxia Li">
+<meta name="citation_author" content="Chen Qian">
+<meta name="citation_author" content="Chengcheng Xu">
+<meta name="citation_author" content="Jiangtao Guan">
+<meta name="citation_author" content="Feng Zhang">
+<meta name="citation_publication_date" content="2026/12/17">
+<meta name="citation_abstract_html_url" content="https://www.alphaxiv.org/zh/abs/2612.web2longtraj">
+<meta name="citation_pdf_url" content="https://pdfs.assets.alphaxiv.org/2612.web2longtrajv1.pdf">
+<link rel="stylesheet" href="styles.css?v=74747091bf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23245bda'/%3E%3Cpath d='M13 20l9 25 10-18 10 18 9-25' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="app.js?v=fdb5075e40" defer></script>
+<script src="motion.js?v=97ae9266c8" defer></script>
 </head>
-<body>
+<body id="top">
+<a class="skip-link" href="#story">Skip to the research overview</a>
+<div class="reading-progress" aria-hidden="true"><span id="progress"></span></div>
+<header class="topbar">
+<a class="hy-brand" href="#top" aria-label="Tencent Hy Team · Web2LongTraj"><img src="assets/hunyuan-logo.png" width="534" height="96" alt="Tencent Hy"></a>
+<nav aria-label="Primary"><a href="#story">Research</a><a href="#evidence">Results</a><a href="#resources">Resources</a></nav>
+</header>
 <main>
-<div class="title"><h1>Coming soon</h1></div>
-<p>The project page will be available after the paper is released.</p>
+<section class="hero" aria-labelledby="hero-title">
+<div class="paper-title-frame">
+<h1 id="hero-title"><span class="project-name">Web2LongTraj:</span><span class="paper-title">Scaling Long-Horizon Agent Trajectories<br class="title-break"> from Natural Web Corpora for Mid-Training</span></h1>
+</div>
+<div class="author-block">
+<p class="authors" aria-label="Authors"><span class="author-person">Weize Liu<sup>*</sup>,</span> <span class="author-person">Yunhao Wang<sup>*†</sup>,</span> <span class="author-person">Zongxia Li,</span> <span class="author-person">Chen Qian,</span> <span class="author-person">Chengcheng Xu,</span> <span class="author-person">Jiangtao Guan,</span> <span class="author-person">Feng Zhang<sup>†</sup></span></p>
+<p class="affiliation">Tencent Hy Team</p>
+<p class="author-notes"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding authors</span></p>
+</div>
+<section class="paper-abstract" aria-labelledby="abstract-title">
+<h2 id="abstract-title">Abstract</h2>
+<p>Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments. We present <strong>Web2LongTraj</strong>, a corpus-first pipeline that mines natural web corpora for real multi-step problem-solving records and compiles them into source-grounded agent trajectories, with actions and outcomes constrained by the source and observations audited for machine-output form. Screening 317 million web records, Web2LongTraj first yields 1.15 million audited trajectories. We then propose two operators that expand short trajectories into long-horizon supervision along two axes: within-task dependency distance and multi-task composition. <strong>AnchorStretch</strong> extends dependency distances within a trajectory: it first identifies an early premise and a later step that depends on it, then inserts topically similar audited episodes between them. <strong>ArtifactStitch</strong> composes multi-task sessions by walking a graph that connects trajectories through shared artifacts and compatible working contexts. By expanding the 1.90B-token audited pool, the two operators generate 10.6B long-horizon trajectory tokens, more than a fivefold expansion without building new task environments. Mid-training Olmo-3-7B and Olmo-3-32B on Web2LongTraj yields consistent gains over equal-budget baselines on tool calling, multi-step interaction, long-horizon memory, and coding benchmarks under both Instruct and Think post-training recipes, while preserving general capabilities. On Olmo-3-7B, the full Web2LongTraj recipe improves all eight benchmarks by an average of 4.7 points under Instruct SFT and 9.9 points under Think SFT; its five-benchmark general-capability mean also increases by 0.4 and 3.3 points, respectively. These results establish corpus-first trajectory construction as a practical complement to environment-first synthesis for training long-horizon agents.</p>
+</section>
+<nav class="publication-resources" aria-label="Publication resources">
+<a class="paper-link" href="https://www.alphaxiv.org/zh/abs/2612.web2longtraj" target="_blank" rel="noopener noreferrer">Paper <span aria-hidden="true">↗</span></a>
+<a class="paper-link" href="https://www.alphaxiv.org/zh/pdf/2612.web2longtraj" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a>
+<a class="cite-link" href="#citation">BibTeX</a>
+</nav>
+</section>
+<section class="thesis-band" aria-label="Research approach">
+<div class="thesis-inner"><span class="margin-label">THE RESEARCH QUESTION</span><h2 class="thesis-title">Can we build long-horizon agent trajectories from the web?</h2><p>We mine short interactions from natural web corpora, then extend them in two ways.<br class="desktop-break"> We stretch dependencies within a task and link related tasks into a single session.</p><span class="thesis-foot">Web records → SeedTraj → AnchorStretch + ArtifactStitch → Mid-training</span></div>
+</section>
+
+<div class="article-layout">
+<aside class="contents" aria-label="Research overview">
+<p class="contents-label">RESEARCH OVERVIEW</p>
+<nav><a href="#story" class="active"><span>01</span>Why start from the web?</a><a href="#mining"><span>02</span>Building SeedTraj</a><a href="#long"><span>03</span>Long-horizon trajectories</a><a href="#midtraining"><span>04</span>Mid-training setup</a><a href="#evidence"><span>05</span>Experimental results</a></nav>
+<a class="contents-download" href="#resources">Paper, citation and contact</a>
+</aside>
+<article class="story-body">
+<section id="story" class="chapter">
+<div class="chapter-kicker">01 / WHY START FROM THE WEB?</div>
+<h2>Finding agent interactions in web records</h2>
+<p class="lead">Most pipelines generate long trajectories by running agents in manually built environments. Moving to a new domain often means building new tools and writing new checks.</p>
+<p>We noticed that GitHub issues and programming Q&amp;A threads often capture the same sequence of interactions. A question leads to a command, and the output guides the next step.</p>
+<figure class="paper-figure" id="figure-pipeline">
+<a class="figure-image" href="assets/pipeline.png" aria-haspopup="dialog" aria-controls="figure-dialog" data-figure-title="Figure 1 · Pipeline overview" aria-label="View Figure 1 at full size"><img src="assets/pipeline.png" width="2126" height="941" loading="eager" decoding="async" alt="A source-grounded route from web records to audited trajectories, then to AnchorStretch and ArtifactStitch supervision."><span class="figure-zoom-hint">View full size <span aria-hidden="true">⤢</span></span></a>
+<figcaption><span class="figure-number">Figure 1.</span> We reconstruct short trajectories from web records and expand them with AnchorStretch and ArtifactStitch.</figcaption>
+</figure>
+<div class="editorial-note"><span class="note-marker" aria-hidden="true">↳</span><p>We use the actions and outcomes documented in the source to reconstruct each interaction, without environment rollouts or policy distillation.</p></div>
+</section>
+
+<section id="mining" class="chapter">
+<div class="chapter-kicker">02 / FROM DOCUMENTS TO TRAJECTORIES</div>
+<h2>How we built SeedTraj</h2>
+<p>We searched natural web corpora for records that document a sequence of actions and their outcomes. From these records, we reconstructed short ReAct trajectories with explicit reasoning, tool calls and observations.</p>
+<p>Each trajectory had to contain at least two action–observation pairs. We checked every observation independently and kept the trajectory only if all observations read like tool output.</p>
+<figure class="paper-figure" id="figure-mining">
+<a class="figure-image" href="assets/mining.png" aria-haspopup="dialog" aria-controls="figure-dialog" data-figure-title="Figure 2 · Mining short trajectories" aria-label="View Figure 2 at full size"><img src="assets/mining.png" width="2126" height="373" loading="eager" decoding="async" alt="Five stages of trajectory mining: raw web records, record selection, reconstruction, tool-output form checks, and audited trajectories."><span class="figure-zoom-hint">View full size <span aria-hidden="true">⤢</span></span></a>
+<figcaption><span class="figure-number">Figure 2.</span> We scored each record, reconstructed the interaction and checked the form of every tool response.</figcaption>
+</figure>
+<div class="mining-counts"><div><strong>317M</strong><span>web records screened</span></div><span class="count-arrow" aria-hidden="true">→</span><div><strong>1.15M</strong><span>audited trajectories</span></div></div>
+<p>We call this collection <strong>SeedTraj</strong>. It contains 1.90B tokens, with an average of about 1.6K tokens per trajectory.</p>
+</section>
+
+
+<section id="long" class="chapter">
+<div class="chapter-kicker">03 / TWO DIMENSIONS OF LONG-HORIZON WORK</div>
+<h2>From short interactions to long trajectories</h2>
+<p>A session can grow longer as an agent returns to an earlier decision or takes on more tasks in the same project. We designed one method for each case.</p>
+<section class="operator-panel" id="panel-stretch" aria-labelledby="stretch-title">
+<p class="operator-name">01 · AnchorStretch</p>
+<h3 id="stretch-title">Extending a dependency within one task</h3>
+<p>We identify an early premise, the <strong>anchor</strong>, and a later step that depends on it. An independent reviewer checks that the step really needs the anchor. We then insert complete trajectories of topically similar tasks between the two.</p>
+<figure class="paper-figure" id="figure-anchorstretch">
+<a class="figure-image" href="assets/anchorstretch.png" aria-haspopup="dialog" aria-controls="figure-dialog" data-figure-title="Figure 3 · AnchorStretch" aria-label="View Figure 3 at full size"><img src="assets/anchorstretch.png" width="2126" height="386" loading="eager" decoding="async" alt="AnchorStretch identifies an early dependency, selects a split, inserts complete similar trajectories, and resumes the dependent continuation."><span class="figure-zoom-hint">View full size <span aria-hidden="true">⤢</span></span></a>
+<figcaption><span class="figure-number">Figure 3.</span> We preserve both parts of the original trajectory. At a 256K context window, the anchor and the step that needs it are about 227K tokens apart on average.</figcaption>
+</figure>
+<div class="context-explorer" aria-label="AnchorStretch corpus statistics by context window">
+<div class="context-control-heading"><label for="context-window">Maximum context window</label><output id="context-window-value" for="context-window">64K</output></div>
+<div class="context-slider" id="dependency-ruler" style="--window-position:0">
+<div class="context-track" aria-hidden="true"><span class="context-track-fill"></span><span class="context-stop"></span><span class="context-stop"></span><span class="context-stop"></span><span class="context-handle"></span></div>
+<input id="context-window" type="range" min="0" max="2" step="any" value="0" aria-valuetext="64K context window" aria-describedby="context-window-note">
+<div class="context-scale" aria-hidden="true"><span>64K</span><span>128K</span><span>256K</span></div>
+</div>
+<dl class="dependency-facts" id="detour" aria-live="polite"><div><dt>Mean dependency distance</dt><dd id="distance">52K tokens</dd></div><div><dt>Intervening audited trajectories</dt><dd id="detour-count">33 episodes</dd></div></dl>
+<p class="context-note" id="context-window-note">Select a window to compare the average distance and number of intervening trajectories.</p>
+</div>
+<p>When we removed the early premise, the pass rate on the same items dropped by about <strong>60 percentage points</strong>.</p>
+</section>
+<section class="operator-panel" id="panel-stitch" aria-labelledby="stitch-title">
+<p class="operator-name">02 · ArtifactStitch</p>
+<h3 id="stitch-title">Combining related tasks in one session</h3>
+<p>We build a graph that links trajectories through shared files. We check that the tasks are related and their working environments are compatible, then walk the graph to group tasks into sessions.</p>
+<figure class="paper-figure" id="figure-artifactstitch">
+<a class="figure-image" href="assets/artifactstitch.png" aria-haspopup="dialog" aria-controls="figure-dialog" data-figure-title="Figure 4 · ArtifactStitch" aria-label="View Figure 4 at full size"><img src="assets/artifactstitch.png" width="2126" height="472" loading="eager" decoding="async" alt="ArtifactStitch builds and filters an artifact graph, walks it, and composes related tasks into a session with short user turns."><span class="figure-zoom-hint">View full size <span aria-hidden="true">⤢</span></span></a>
+<figcaption><span class="figure-number">Figure 4.</span> We keep each task intact and connect tasks with short user requests. All tasks in a session share one set of tool declarations.</figcaption>
+</figure>
+</section>
+<div class="chapter-summary"><span>TRAINING DATA</span><p>With <strong>AnchorStretch</strong> we built 113,006 sequences. With <strong>ArtifactStitch</strong> we built 13,164 sessions averaging 5.1 tasks each. Together they contain <strong>10.6B tokens</strong>.</p></div>
+</section>
+
+<section id="midtraining" class="chapter">
+<div class="chapter-kicker">04 / MID-TRAINING SETUP</div>
+<h2>Learning from the whole interaction</h2>
+<p class="lead">During mid-training, the model predicts every token in a trajectory, including user requests and tool responses. In supervised fine-tuning (SFT), we mask the loss on both.</p>
+<div class="training-path" aria-label="Training sequence"><span>Pretrained checkpoint</span><span aria-hidden="true">→</span><strong>Mid-training with Web2LongTraj</strong><span aria-hidden="true">→</span><span>Instruct or Think SFT</span></div>
+<p>We kept the mid-training budget fixed across recipes for each model, with <strong>60B tokens for Olmo-3-7B</strong> and <strong>40B for Olmo-3-32B</strong>. We then fine-tuned each checkpoint separately with Instruct SFT and Think SFT.</p>
+<details class="supplement">
+<summary>Training recipes and token budgets <span class="plus" aria-hidden="true">+</span></summary>
+<div class="supplement-content">
+<div class="recipe-guide" aria-labelledby="recipe-guide-title">
+<h3 id="recipe-guide-title">Five mid-training recipes</h3>
+<p class="recipe-guide-note">Each equation gives the Olmo-3-7B token budget, with Stage 2 on the first line and Stage 3 below it.</p>
+<dl>
+<div><dt>Olmo 3 long data</dt><dd>The control uses official Olmo 3 data, with Longmino long-context data packed to match the 64K, 128K, and 256K training windows.</dd><dd class="recipe-equation"><span class="equation-total">60B =</span><span class="equation-lines"><span class="equation-line"><span class="equation-term"><b>40.00B</b> official Stage 2 data</span></span><span class="equation-line"><span class="equation-term">+ <b>10.00B</b> Olmo 3 long data</span><span class="equation-term">+ <b>10.00B</b> official short-context data</span></span></span></dd></div>
+<div><dt>SeedTraj</dt><dd>Replace 1.90B Stage 2 tokens with audited short trajectories for 7B, or 0.95B for 32B. Keep the control data in Stage 3.</dd><dd class="recipe-equation"><span class="equation-total">60B =</span><span class="equation-lines"><span class="equation-line"><span class="equation-term"><b>1.90B</b> SeedTraj</span><span class="equation-term">+ <b>38.10B</b> official Stage 2 data</span></span><span class="equation-line"><span class="equation-term">+ <b>10.00B</b> Olmo 3 long data</span><span class="equation-term">+ <b>10.00B</b> official short-context data</span></span></span></dd></div>
+<div><dt>SeedTraj + AnchorStretch</dt><dd>Use SeedTraj in Stage 2, then replace the long-context data in every Stage 3 sub-stage with dependency-stretched trajectories.</dd><dd class="recipe-equation"><span class="equation-total">60B =</span><span class="equation-lines"><span class="equation-line"><span class="equation-term"><b>1.90B</b> SeedTraj</span><span class="equation-term">+ <b>38.10B</b> official Stage 2 data</span></span><span class="equation-line"><span class="equation-term">+ <b>10.00B</b> AnchorStretch blocks</span><span class="equation-term">+ <b>10.00B</b> official short-context data</span></span></span></dd></div>
+<div><dt>SeedTraj + ArtifactStitch</dt><dd>Use SeedTraj in Stage 2. Keep the long-context control and replace part of the official short-context data in the 256K sub-stage with graph-linked multi-task sessions.</dd><dd class="recipe-equation"><span class="equation-total">60B =</span><span class="equation-lines"><span class="equation-line"><span class="equation-term"><b>1.90B</b> SeedTraj</span><span class="equation-term">+ <b>38.10B</b> official Stage 2 data</span></span><span class="equation-line"><span class="equation-term">+ <b>10.00B</b> Olmo 3 long data</span><span class="equation-term">+ <b>0.11B</b> ArtifactStitch sessions</span><span class="equation-term">+ <b>9.89B</b> official short-context data</span></span></span></dd></div>
+<div><dt>Web2LongTraj</dt><dd>Combine all three components: SeedTraj in Stage 2, AnchorStretch for Stage 3 long-context data, and ArtifactStitch sessions in the 256K sub-stage.</dd><dd class="recipe-equation"><span class="equation-total">60B =</span><span class="equation-lines"><span class="equation-line"><span class="equation-term"><b>1.90B</b> SeedTraj</span><span class="equation-term">+ <b>38.10B</b> official Stage 2 data</span></span><span class="equation-line"><span class="equation-term">+ <b>10.00B</b> AnchorStretch blocks</span><span class="equation-term">+ <b>0.11B</b> ArtifactStitch sessions</span><span class="equation-term">+ <b>9.89B</b> official short-context data</span></span></span></dd></div>
+</dl>
+</div>
+</div>
+</details>
+</section>
+
+<section id="evidence" class="chapter">
+<div class="chapter-kicker">05 / EXPERIMENTAL RESULTS</div>
+<h2 id="finding">Gains across all eight benchmarks</h2>
+<p class="lead">We compared Web2LongTraj with the Olmo 3 long-data baseline on eight agent, <strong>memory</strong> and coding benchmarks. Both Olmo-3-7B and Olmo-3-32B scored higher on every benchmark with Web2LongTraj under Instruct and Think SFT.</p>
+<div class="result-summary" id="result-gains" role="group" aria-label="Mean benchmark gains on Olmo-3-7B and Olmo-3-32B"><div><span>OLMO-3-7B · INSTRUCT SFT</span><strong>+4.7<small>points</small></strong></div><div><span>OLMO-3-7B · THINK SFT</span><strong>+9.9<small>points</small></strong></div><div><span>OLMO-3-32B · INSTRUCT SFT</span><strong>+3.4<small>points</small></strong></div><div><span>OLMO-3-32B · THINK SFT</span><strong>+5.8<small>points</small></strong></div><p>Average gain over the baseline at the same token budget, in points across eight benchmarks.</p></div>
+<section class="experiment-panel main-results" id="result-details" data-experiment="main" aria-labelledby="model-scaling-title">
+<h3 id="model-scaling-title">Main results and model scaling</h3>
+<div class="result-controls" role="group" aria-label="Choose setting for Main benchmark results"><button type="button" data-experiment-setting="7b-instruct" class="selected" aria-pressed="true">7B · Instruct</button><button type="button" data-experiment-setting="7b-think" aria-pressed="false">7B · Think</button><button type="button" data-experiment-setting="32b-instruct" aria-pressed="false">32B · Instruct</button><button type="button" data-experiment-setting="32b-think" aria-pressed="false">32B · Think</button></div><div class="table-wrap" tabindex="0" role="region" aria-label="Main benchmark results"><table class="experiment-table"><caption id="results-caption">Olmo-3-7B · Instruct SFT · fixed 60B-token budget</caption><thead><tr><th scope="col" class="recipe-name">Data recipe</th><th scope="col">BFCL-V4</th><th scope="col">InterCode-Bash</th><th scope="col">τ²-bench</th><th scope="col">LongMemEval</th><th scope="col">AMA-Bench</th><th scope="col">CL-bench</th><th scope="col">MBPP+</th><th scope="col">BigCodeBench</th></tr></thead><tbody id="results-body"><tr><th scope="row" class="recipe-name">Olmo 3 long data</th><td>23.9</td><td>75.8</td><td>9.0</td><td>23.3</td><td>24.6</td><td>20.3</td><td>45.2</td><td>24.5</td></tr><tr><th scope="row" class="recipe-name">SeedTraj</th><td>25.4</td><td>77.6</td><td>10.8</td><td>28.2</td><td>25.2</td><td>22.0</td><td>47.1</td><td>25.4</td></tr><tr><th scope="row" class="recipe-name">SeedTraj + AnchorStretch</th><td>29.1</td><td>80.2</td><td>11.0</td><td>29.9</td><td>27.0</td><td>23.7</td><td>50.8</td><td>26.8</td></tr><tr><th scope="row" class="recipe-name">SeedTraj + ArtifactStitch</th><td>25.9</td><td>79.5</td><td><strong>12.9</strong></td><td>30.1</td><td>26.8</td><td>22.1</td><td>49.7</td><td>26.3</td></tr><tr class="highlight-recipe"><th scope="row" class="recipe-name">Web2LongTraj</th><td><strong>29.5</strong></td><td><strong>80.6</strong></td><td>12.6</td><td><strong>30.5</strong></td><td><strong>27.8</strong></td><td><strong>23.8</strong></td><td><strong>52.1</strong></td><td><strong>27.5</strong></td></tr></tbody></table></div><p class="table-note">All five recipes are shown for the selected model and SFT setting. Bold marks the best score per benchmark. Each setting uses a matched checkpoint, token budget, and post-training recipe.</p>
+<p class="result-analysis">On Olmo-3-7B with Think SFT, adding AnchorStretch to SeedTraj raised LongMemEval from 26.5 to 32.6. Adding ArtifactStitch to SeedTraj raised τ²-bench from 19.7 to 24.0.</p>
+</section>
+<details class="supplement">
+<summary>Additional experiments and ablations <span class="plus" aria-hidden="true">+</span></summary>
+<div class="supplement-content">
+<section class="experiment-panel" id="additive-results" data-experiment="additive" aria-labelledby="additive-results-title">
+<h3 id="additive-results-title">Adding trajectory data to the full training recipe</h3>
+<div class="result-controls" role="group" aria-label="Choose SFT setting for additive training"><button type="button" data-experiment-setting="instruct" class="selected" aria-pressed="true">Instruct</button><button type="button" data-experiment-setting="think" aria-pressed="false">Think</button></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Adding trajectory data to the full training recipe"><table class="experiment-table">
+<caption>Olmo-3-7B · Instruct SFT · 150B versus 150B + 12B tokens</caption>
+<thead><tr><th scope="col" class="recipe-name">Data recipe</th><th scope="col">BFCL-V4</th><th scope="col">InterCode-Bash</th><th scope="col">τ²-bench</th><th scope="col">LongMemEval</th><th scope="col">AMA-Bench</th><th scope="col">CL-bench</th><th scope="col">MBPP+</th><th scope="col">BigCodeBench</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="recipe-name">Olmo 3 long data (150B)</th><td>27.1</td><td>77.0</td><td>12.1</td><td>25.6</td><td>26.3</td><td>23.4</td><td>50.8</td><td>26.1</td></tr>
+<tr class="highlight-recipe"><th scope="row" class="recipe-name">Olmo 3 long data (150B) + Web2LongTraj (12B)</th><td><strong>29.1</strong></td><td><strong>80.3</strong></td><td><strong>12.4</strong></td><td><strong>28.0</strong></td><td><strong>30.5</strong></td><td><strong>24.2</strong></td><td><strong>53.7</strong></td><td><strong>32.6</strong></td></tr>
+</tbody></table></div>
+<p class="table-note">The control uses 100B official Stage 2 tokens and 50B Longmino tokens in Stage 3. Adding Web2LongTraj brings the total to 162B tokens.</p>
+<p class="result-analysis">When we added 12B Web2LongTraj tokens to the full 150B-token recipe, all eight scores improved in both settings.</p>
+</section>
+<section class="experiment-panel" id="environment-results" data-experiment="environment" aria-labelledby="environment-title">
+<h3 id="environment-title">Comparison with environment-generated trajectories</h3>
+<div class="result-controls" role="group" aria-label="Choose SFT setting for trajectory source comparison">
+<button type="button" data-experiment-setting="instruct" class="selected" aria-pressed="true">Instruct</button>
+<button type="button" data-experiment-setting="think" aria-pressed="false">Think</button>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Trajectory sources">
+<table class="experiment-table">
+<caption>Olmo-3-7B · Instruct SFT · fixed 60B-token budget</caption>
+<thead><tr><th scope="col" class="recipe-name">Data recipe</th><th scope="col">BFCL-V4</th><th scope="col">InterCode-Bash</th><th scope="col">τ²-bench</th><th scope="col">LongMemEval</th><th scope="col">AMA-Bench</th><th scope="col">CL-bench</th><th scope="col">MBPP+</th><th scope="col">BigCodeBench</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="recipe-name">TOUCAN + Open-SWE-Traces</th><td><strong>29.7</strong></td><td>77.1</td><td>11.9</td><td>29.4</td><td>27.5</td><td>23.1</td><td>47.1</td><td>27.4</td></tr>
+<tr class="highlight-recipe"><th scope="row" class="recipe-name">Web2LongTraj</th><td>29.5</td><td><strong>80.6</strong></td><td><strong>12.6</strong></td><td><strong>30.5</strong></td><td><strong>27.8</strong></td><td><strong>23.8</strong></td><td><strong>52.1</strong></td><td><strong>27.5</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">The baseline uses 1.90B TOUCAN tokens in Stage 2. In Stage 3, we apply AnchorStretch and ArtifactStitch to an equal mix of TOUCAN and Open-SWE-Traces by token count.</p>
+<p class="result-analysis">With the same 60B-token budget, we outperformed TOUCAN + Open-SWE-Traces on seven of eight benchmarks under Instruct SFT and all eight under Think SFT.</p>
+</section>
+<section class="experiment-panel" id="ablation-results" data-experiment="ablation" aria-labelledby="ablation-results-title"><h3 id="ablation-results-title">Design ablations</h3><div class="result-controls" role="group" aria-label="Choose setting for Design ablations"><button type="button" data-experiment-setting="instruct" class="selected" aria-pressed="true">Instruct</button><button type="button" data-experiment-setting="think" aria-pressed="false">Think</button></div><div class="table-wrap" tabindex="0" role="region" aria-label="Design ablations"><table class="experiment-table"><caption>Olmo-3-7B · Instruct SFT · fixed 60B-token budget</caption><thead><tr><th scope="col" class="recipe-name">Data recipe / variant</th><th scope="col">BFCL-V4</th><th scope="col">InterCode-Bash</th><th scope="col">τ²-bench</th><th scope="col">LongMemEval</th><th scope="col">AMA-Bench</th><th scope="col">CL-bench</th><th scope="col">MBPP+</th><th scope="col">BigCodeBench</th></tr></thead><tbody><tr class="table-group-row"><th colspan="9">Agent form and observation audit</th></tr><tr><th scope="row" class="recipe-name">SeedTraj</th><td><strong>25.4</strong></td><td><strong>77.6</strong></td><td><strong>10.8</strong></td><td><strong>28.2</strong></td><td><strong>25.2</strong></td><td><strong>22.0</strong></td><td><strong>47.1</strong></td><td><strong>25.4</strong></td></tr><tr><th scope="row" class="recipe-name">raw web data instead of trajectories</th><td>24.4</td><td>77.4</td><td>9.7</td><td>22.6</td><td>21.8</td><td>21.6</td><td>46.0</td><td>25.2</td></tr><tr><th scope="row" class="recipe-name">w/o observation audit</th><td>24.0</td><td>76.2</td><td>9.4</td><td>20.8</td><td>24.9</td><td>20.1</td><td>46.3</td><td>24.5</td></tr><tr class="table-group-row"><th colspan="9">Dependency stretching and retrieval</th></tr><tr class="group-start"><th scope="row" class="recipe-name">SeedTraj + AnchorStretch</th><td><strong>29.1</strong></td><td><strong>80.2</strong></td><td><strong>11.0</strong></td><td><strong>29.9</strong></td><td><strong>27.0</strong></td><td><strong>23.7</strong></td><td><strong>50.8</strong></td><td>26.8</td></tr><tr><th scope="row" class="recipe-name">w/o dependency split</th><td>27.6</td><td>78.9</td><td>10.4</td><td>20.1</td><td>25.6</td><td>21.7</td><td>49.5</td><td>25.2</td></tr><tr><th scope="row" class="recipe-name">random instead of hybrid retrieval</th><td>27.1</td><td>77.0</td><td>10.8</td><td>24.9</td><td>25.2</td><td>21.7</td><td>49.7</td><td>25.2</td></tr><tr><th scope="row" class="recipe-name">lexical instead of hybrid retrieval</th><td>27.2</td><td>78.0</td><td>10.3</td><td>20.8</td><td>24.9</td><td>21.6</td><td>47.1</td><td><strong>27.5</strong></td></tr><tr class="table-group-row"><th colspan="9">Multi-task session composition</th></tr><tr class="group-start"><th scope="row" class="recipe-name">SeedTraj + ArtifactStitch</th><td><strong>25.9</strong></td><td><strong>79.5</strong></td><td><strong>12.9</strong></td><td><strong>30.1</strong></td><td><strong>26.8</strong></td><td>22.1</td><td><strong>49.7</strong></td><td><strong>26.3</strong></td></tr><tr><th scope="row" class="recipe-name">random grouping instead of graph walks</th><td>24.8</td><td>77.3</td><td>12.6</td><td>24.4</td><td>26.2</td><td><strong>22.6</strong></td><td>48.9</td><td>25.1</td></tr></tbody></table></div><p class="table-note">Fixed 60B-token budget. Bold marks the best score within each ablation group and SFT setting. Each group compares its reference recipe with the variants listed underneath it.</p></section>
+<div class="insight-list">
+<div><span>01</span><div><h3>SeedTraj</h3><p>We saw gains on all eight benchmarks over both raw web records and unaudited trajectories in each SFT setting.</p></div></div>
+<div><span>02</span><div><h3>AnchorStretch</h3><p>We placed the same episodes between the anchor and the step that depends on it. Compared with concatenating whole episodes, this raised LongMemEval by 9.8 points with Instruct and 8.1 with Think.</p></div></div>
+<div><span>03</span><div><h3>ArtifactStitch</h3><p>Grouping tasks by graph walks outperformed random grouping on five benchmarks in both settings.</p></div></div>
+</div>
+<div class="experiment-panel" id="placement-results" data-experiment="placement" aria-labelledby="placement-title">
+<h3 id="placement-title">Mid-training versus SFT</h3>
+<div class="result-controls" role="group" aria-label="Choose SFT setting for training stage comparison">
+<button type="button" data-experiment-setting="instruct" class="selected" aria-pressed="true">Instruct</button>
+<button type="button" data-experiment-setting="think" aria-pressed="false">Think</button>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Mid-training and SFT placement">
+<table class="experiment-table">
+<caption>Olmo-3-7B · Instruct SFT · fixed 60B-token budget</caption>
+<thead><tr><th scope="col" class="recipe-name">Data recipe</th><th scope="col">BFCL-V4</th><th scope="col">InterCode-Bash</th><th scope="col">τ²-bench</th><th scope="col">LongMemEval</th><th scope="col">AMA-Bench</th><th scope="col">CL-bench</th><th scope="col">MBPP+</th><th scope="col">BigCodeBench</th><th scope="col">Avg.</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="recipe-name">Web2LongTraj (SFT)</th><td>29.1</td><td>80.3</td><td><strong>12.9</strong></td><td>30.4</td><td>27.0</td><td><strong>23.9</strong></td><td>51.6</td><td>27.0</td><td>35.3</td></tr>
+<tr class="highlight-recipe"><th scope="row" class="recipe-name">Web2LongTraj (Mid-Training)</th><td><strong>29.5</strong></td><td><strong>80.6</strong></td><td>12.6</td><td><strong>30.5</strong></td><td><strong>27.8</strong></td><td>23.8</td><td><strong>52.1</strong></td><td><strong>27.5</strong></td><td><strong>35.6</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">The two rows differ in when we introduce Web2LongTraj. Bold marks the higher score in each column.</p>
+<p class="result-analysis">We saw slightly higher averages with mid-training, 35.6 versus 35.3 with Instruct and 32.8 versus 32.4 with Think.</p>
+</div>
+</div>
+</details>
+<h3 id="context-scaling-title">Longer context windows</h3>
+<figure class="paper-figure" id="figure-context-scaling">
+<a class="figure-image" href="assets/context-scaling.png" aria-haspopup="dialog" aria-controls="figure-dialog" data-figure-title="Figure 5 · Context-window scaling" aria-label="View Figure 5 at full size"><img src="assets/context-scaling.png" width="1612" height="657" loading="eager" decoding="async" alt="Context-window scaling at 64K, 128K, and 256K: eight-benchmark average, LongMemEval, and AMA, comparing SeedTraj plus AnchorStretch with matched SeedTraj controls."><span class="figure-zoom-hint">View full size <span aria-hidden="true">⤢</span></span></a>
+<figcaption><span class="figure-number">Figure 5.</span> Each longer window includes the preceding stages of training. The labels give the gain over SeedTraj at the same window size and token budget.</figcaption>
+</figure>
+<p>We saw gains from AnchorStretch on all eight benchmarks at 64K, 128K and 256K. With Think SFT, the gain on LongMemEval grew from 2.4 points at 64K to 6.1 at 256K.</p>
+<section class="experiment-panel" id="general-results" data-experiment="general" aria-labelledby="general-results-title">
+<h3 id="general-results-title">General capabilities</h3>
+<div class="result-controls" role="group" aria-label="Choose SFT setting for general capabilities"><button type="button" data-experiment-setting="instruct" class="selected" aria-pressed="true">Instruct</button><button type="button" data-experiment-setting="think" aria-pressed="false">Think</button></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="General-capability results"><table class="experiment-table general-table">
+<caption>Olmo-3-7B · Instruct SFT · fixed 60B-token budget</caption>
+<thead><tr><th scope="col" class="recipe-name">Data recipe</th><th scope="col">MMLU</th><th scope="col">MMLU-Pro</th><th scope="col">GPQA-Diamond</th><th scope="col">BBH</th><th scope="col">IFEval</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="recipe-name">Olmo 3 long data</th><td><strong>59.7</strong></td><td>31.7</td><td>30.3</td><td>41.6</td><td>80.4</td></tr>
+<tr><th scope="row" class="recipe-name">SeedTraj</th><td>59.4</td><td>31.4</td><td>29.3</td><td>42.1</td><td>80.4</td></tr>
+<tr><th scope="row" class="recipe-name">SeedTraj + AnchorStretch</th><td>59.1</td><td>31.5</td><td><strong>33.3</strong></td><td>43.6</td><td><strong>81.0</strong></td></tr>
+<tr><th scope="row" class="recipe-name">SeedTraj + ArtifactStitch</th><td>59.0</td><td><strong>32.5</strong></td><td>28.3</td><td>42.2</td><td>79.1</td></tr>
+<tr class="highlight-recipe"><th scope="row" class="recipe-name">Web2LongTraj</th><td>58.8</td><td>32.1</td><td>30.8</td><td><strong>43.8</strong></td><td>80.0</td></tr>
+</tbody></table></div>
+<p class="table-note">These five benchmarks cover academic knowledge, reasoning and instruction following. Bold marks the highest score on each benchmark.</p>
+</section>
+<p>We also measured general capabilities on Olmo-3-7B. Across MMLU, MMLU-Pro, GPQA-Diamond, BBH and IFEval, the average rose by <strong>0.4 points with Instruct SFT</strong> and <strong>3.3 points with Think SFT</strong>.</p>
+
+</section>
+
+<section id="resources" class="resources" aria-labelledby="resources-title">
+<div class="chapter-kicker">RESOURCES</div>
+<h2 id="resources-title">Paper, citation and contact</h2>
+<nav class="publication-resources" aria-label="Read the paper">
+<a class="paper-link" href="https://www.alphaxiv.org/zh/abs/2612.web2longtraj" target="_blank" rel="noopener noreferrer">Paper <span aria-hidden="true">↗</span></a>
+<a class="paper-link" href="https://www.alphaxiv.org/zh/pdf/2612.web2longtraj" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a>
+</nav>
+<section id="citation" aria-labelledby="citation-title">
+<div class="citation-header">
+<h3 id="citation-title">BibTeX</h3>
+<button type="button" id="copy-citation" aria-live="polite">Copy BibTeX</button>
+</div>
+<pre translate="no"><code id="bibtex">@misc{2612.web2longtraj,
+      title={Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training},
+      author={Weize Liu and Yunhao Wang and Zongxia Li and Chen Qian and Chengcheng Xu and Jiangtao Guan and Feng Zhang},
+      year={2026},
+      publisher={alphaXiv},
+      url={https://www.alphaxiv.org/abs/2612.web2longtraj},
+}</code></pre>
+</section>
+<h3>Contact</h3>
+<address class="paper-contacts">
+<div>Weize Liu<a href="mailto:weizeliu1115@gmail.com">weizeliu1115@gmail.com</a></div>
+<div>Yunhao Wang<a href="mailto:luciuswang@tencent.com">luciuswang@tencent.com</a></div>
+<div>Feng Zhang<a href="mailto:jayzhang@tencent.com">jayzhang@tencent.com</a></div>
+</address>
+</section>
+</article>
+</div>
 </main>
+<footer class="site-footer"><a class="wordmark" href="#top">Web2LongTraj</a><p>Tencent Hy Team · 2026</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+<dialog class="figure-dialog" id="figure-dialog" aria-labelledby="figure-dialog-title">
+<div class="figure-dialog-header"><h2 id="figure-dialog-title">Paper figure</h2><div class="figure-dialog-actions"><button type="button" id="figure-zoom" aria-pressed="false">Zoom in</button><button type="button" id="figure-close" aria-label="Close figure" autofocus><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></div>
+<div class="figure-dialog-scroll" tabindex="0" aria-label="Figure image; scroll to inspect when zoomed"><img id="figure-dialog-image" alt=""></div>
+<p id="figure-dialog-caption"></p>
+</dialog>
 </body>
 </html>
 
