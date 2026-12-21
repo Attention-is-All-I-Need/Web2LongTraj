@@ -44,13 +44,11 @@ sup{font-size:9px;color:var(--blue)}
 .paper-abstract p{font-size:15px;line-height:1.85;letter-spacing:-.05px;color:#394657}
 .paper-abstract strong{color:#24364c;font-weight:650}
 .publication-resources{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
-.paper-link,.cite-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:13px;font-weight:600;line-height:1.4;min-height:41px}
-.paper-link{border:1px solid #a5b9d3;border-radius:9px;padding:9px 17px;transition:background-color .15s}
+.paper-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:13px;font-weight:600;line-height:1.4;min-height:41px;border:1px solid #a5b9d3;border-radius:9px;padding:9px 17px;transition:background-color .15s}
 .paper-link:hover{background:var(--pale);text-decoration:none}
 .paper-link:first-child{background:var(--blue);border-color:var(--blue);color:white}
 .paper-link:first-child:hover{background:#153c79}
 .paper-link span{font-size:15px;line-height:1}
-.cite-link{padding:0 10px}
 .story-body p code{font-size:.92em;color:#284a72}
 .thesis-band{background:var(--abstract-bg);border-top:1px solid #e7eff7;border-bottom:1px solid #e7eff7}
 .thesis-inner{max-width:1050px;margin:auto;padding:35px 30px 32px;text-align:center}
@@ -359,13 +357,16 @@ html.figure-viewer-open{overflow:hidden}
  .hero .paper-abstract{padding:18px 17px}
  .hero .paper-abstract h2{font-size:14px;margin-bottom:10px}
  .hero .paper-abstract p{font-size:13px;line-height:1.8}
- .paper-link,.cite-link{font-size:12px;gap:7px}
- .paper-link{padding:9px 12px}
- .cite-link{padding:0 4px}
+ .paper-link{font-size:12px;gap:7px;padding:9px 12px}
  #citation pre{padding:14px}
  #bibtex{font-size:11px}
 }
+@media(max-width:400px){
+ .hero .publication-resources{gap:6px}
+ .hero .paper-link{gap:5px;padding-inline:8px}
+}
 @media(max-width:360px){
+ .hero .publication-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .topbar{padding-left:18px;padding-right:18px}.topbar nav{gap:12px}.topbar nav a{font-size:9px}.hy-brand img{width:124px}
  .hero{padding-left:18px;padding-right:18px}
  .publication-resources{gap:6px}
